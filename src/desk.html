@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founder desk</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c1b18;--soft:#6a675f;--line:#dedbd2;--go:#1d5c43;--goink:#fff;--warn:#8a4b0b;--warnbg:#fbeedd}
+@media(prefers-color-scheme:dark){:root{--bg:#171714;--card:#21211d;--ink:#eeece5;--soft:#a5a298;--line:#38372f;--go:#8fd0b0;--goink:#10261c;--warn:#f0b878;--warnbg:#38291a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:38px 0 10px}h3{font-size:17px;margin:0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.soft{color:var(--soft);font-size:14px}
+.strip{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:12px 0;border-block:1px solid var(--line);font-size:15px}.strip b{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:10px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.head{display:flex;justify-content:space-between;gap:12px}.num{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+p{margin:6px 0;overflow-wrap:anywhere}button,a.btn{font:inherit;font-size:15px;min-height:40px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.go{background:var(--go);color:var(--goink);border-color:var(--go)}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+textarea{width:100%;min-height:230px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px;resize:vertical}
+input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}.wrap{overflow-x:auto}
+label{display:block;margin:10px 0;font-size:14px;color:var(--soft)}details{margin-top:10px}summary{cursor:pointer}a{color:inherit}
+</style></head><body><main id="m"><p>Loading.</p></main>
+<script>
+const key=location.hash.slice(1)||sessionStorage.k||'';sessionStorage.k=key;history.replaceState(0,'',location.pathname)
+const E=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='on'?e.onclick=v:a in e&&a!=='for'?e[a]=v:e.setAttribute(a,v);e.append(...k.flat().filter(x=>x!==null&&x!==undefined&&x!==''));return e}
+const call=async(p,b)=>{const r=await fetch(p,{method:b?'POST':'GET',headers:{'x-desk-key':key},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'That did not work.');return j}
+const act=(what,b)=>async(ev)=>{const x=ev&&ev.target;if(x)x.disabled=true;try{await call('/do/'+what,b());await draw()}catch(e){alert(e.message);if(x)x.disabled=false}}
+const safe=u=>{try{const x=new URL(u);return/^https?:$/.test(x.protocol)?x.href:null}catch{return null}}
+const A=(u,t)=>safe(u)?E('a',{href:safe(u),target:'_blank',rel:'noreferrer'},t):t
+const when=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''
+let busy=false
+async function draw(){let d;try{d=await call('/data')}catch(e){document.getElementById('m').replaceChildren(E('h1',{},'Founder desk'),E('p',{},e.message));return}
+const b=d.board,by=Object.fromEntries(d.founders.map(f=>[f.id,f])),pilot=d.settings.run_mode==='pilot',c=b.counts,out=[]
+out.push(E('div',{className:'top'},E('h1',{},'Founder desk'),E('span',{className:'soft'},(pilot?'Pilot: founders are never contacted':'Live')+(d.settings.paused==='yes'?'. Paused':''))))
+out.push(E('div',{className:'strip'},...['judged','research','shortlisted','approved','drafted','sent','replied','booked','rescheduling','met','hold','advanced','parked','gated'].filter(s=>c[s]).map(s=>E('span',{},E('b',{},String(c[s])),' '+s))))
+if(!d.settings.scoring_approved)out.push(E('div',{className:'warn'},E('p',{},'Outreach is off until you approve the scoring. Check that the ranking below matches your own first.'),E('button',{className:'go',on:act('scoring',()=>({}))},'Approve scoring')))
+if(pilot&&!d.settings.demo_inbox)out.push(E('div',{className:'warn'},'Add your own test inbox under Settings, so pilot emails open to you.'))
+const list=(title,rows,empty)=>{out.push(E('h2',{},title));out.push(...(rows.length?rows:[E('p',{className:'soft'},empty)]))}
+const facts=f=>f.facts.length?E('details',{},E('summary',{},f.facts.length+(f.facts.length===1?' fact with a link':' facts with links')),...f.facts.map(x=>E('p',{className:'soft'},x.fact+' ',A(x.url,'Source')))):null
+list('Approve',b.waiting_for_owner.approve.map(s=>{const f=by[s.id];return E('div',{className:'card'},E('div',{className:'head'},E('h3',{},A(f.linkedin,f.name)),E('span',{className:'num'},(s.priority??'no score')+(s.confidence!==null?' at '+Math.round(s.confidence*100)+'% known':''))),E('p',{className:'soft'},f.id+(f.city?', '+f.city:'')),E('p',{},f.building||'Product not known yet.'),E('p',{className:'soft'},s.reasons.replace(/\s*\(https?:[^)]*\)/g,'')),facts(f),E('div',{className:'row'},E('button',{className:'go',on:act('approve',()=>({id:f.id}))},'Approve'),E('button',{on:act('reject',()=>({id:f.id}))},'Not now')))}),'Nobody is waiting for your yes.')
+const drafts=d.founders.flatMap(f=>f.messages.filter(m=>m.status==='drafted').map(m=>[f,m]))
+list('Read and send',drafts.map(([f,m])=>{const t=E('textarea',{value:m.body,'aria-label':'Message to '+f.name});const to=pilot?d.settings.demo_inbox:'';const g=()=>'https://mail.google.com/mail/?view=cm&fs=1'+(d.settings.gmail_account?'&authuser='+encodeURIComponent(d.settings.gmail_account):'')+'&to='+encodeURIComponent(to)+'&su='+encodeURIComponent((pilot?'[PILOT] ':'')+(m.subject||''))+'&body='+encodeURIComponent(t.value)
+return E('div',{className:'card'},E('div',{className:'head'},E('h3',{},f.name),E('span',{className:'soft'},m.id+', '+m.step.replace('_',' '))),m.subject?E('p',{},'Subject: '+m.subject):null,t,E('div',{className:'row'},m.channel==='email'?E('button',{className:'go',on:()=>window.open(g(),'_blank','noopener')},'Open in Gmail'):E('button',{className:'go',on:async()=>{await navigator.clipboard.writeText(t.value);if(!pilot&&safe(f.linkedin))window.open(safe(f.linkedin),'_blank','noopener')}},pilot?'Copy':'Copy and open profile'),E('button',{on:act('sent',()=>({id:m.id,body:t.value}))},'I sent it'),E('button',{on:act('discard',()=>({id:m.id}))},'Drop')))}),'No drafts waiting.')
+const talks=d.founders.filter(f=>['sent','replied','booked','rescheduling'].includes(f.stage))
+if(talks.length)list('Waiting on them',talks.map(f=>{const m=f.meeting,l=d.log.find(x=>x.founder===f.id&&x.event==='reply');return E('div',{className:'card'},E('div',{className:'head'},E('h3',{},f.name),E('b',{},f.stage)),l?E('p',{},'They said: '+l.detail.replace(/^\w+: /,'')):null,m?.start?E('p',{className:'soft'},(m.status==='move_asked'?'Asked to move from ':'Call on ')+when(m.start)+(m.moves?', moved '+m.moves+(m.moves===1?' time':' times'):'')):null)}),'')
+const calls=d.founders.filter(f=>['met','hold','advanced'].includes(f.stage)&&f.calls.length)
+list('After the call',calls.map(f=>{const k=f.calls[f.calls.length-1];return E('div',{className:'card'},E('div',{className:'head'},E('h3',{},f.name),E('b',{},k.verdict)),E('p',{},k.summary),E('p',{className:'num'},'Before '+(f.score?.priority??'blank')+', with their word '+(k.scores?.after??'blank')+', on proof '+(k.scores?.proven??'blank')),E('p',{className:'soft'},k.why+(k.next?' Next: '+k.next:'')),...k.facts.map(x=>E('div',{className:'row'},x.status==='verified'?E('span',{className:'soft'},'Checked'):E('button',{on:act('verify',()=>({id:x.id}))},'I checked this'),E('span',{style:'flex:1;min-width:200px'},(x.status==='conflict'?'Clashes with the record: ':'')+x.fact))))}),'No calls to follow up.')
+if(b.overdue.length)list('Overdue',b.overdue.map(x=>E('p',{},x.name+' has been '+x.stage+' past '+when(x.due))),'')
+out.push(E('h2',{},'Everyone'));out.push(E('div',{className:'wrap'},E('table',{},E('thead',{},E('tr',{},...['Founder','Building','Priority','Stage'].map(x=>E('th',{},x)))),E('tbody',{},...d.founders.slice().sort((a,z)=>(z.score?.priority??-1)-(a.score?.priority??-1)).map(f=>E('tr',{},E('td',{},f.name),E('td',{},f.building||'Unknown'),E('td',{className:'num'},String(f.score?.priority??'')),E('td',{},f.stage)))))))
+const names={run_mode:'Mode (pilot or live)',paused:'Paused (yes or no)',max_new_per_day:'New founders a day',max_first_messages_per_week:'First messages a week',min_priority:'Lowest priority for the shortlist',min_confidence:'Lowest share known (0 to 1)',sender_line:'How you introduce yourself',sender_reason:'Why you write, one true line',fund_facts:'Lead or follow, stage, cheque size',fund_name:'Fund name (blocked in live mode)',booking_link:'Booking link',demo_inbox:'Test inbox for pilot emails',gmail_account:'Gmail account you send from'}
+const ins=Object.entries(names).map(([k,n])=>{const i=E('input',{value:d.settings[k]||''});i.onchange=act('setting',()=>({key:k,value:i.value}));return E('label',{},n,i)})
+const bl=E('input',{'aria-label':'Person or company to block',placeholder:'Person or company'});out.push(E('details',{},E('summary',{},'Settings'),...ins,E('div',{className:'row'},bl,E('button',{on:act('block',()=>({value:bl.value}))},'Add to blocklist'))))
+out.push(E('details',{},E('summary',{},'What the bots did'),...d.log.map(l=>E('p',{className:'soft'},when(l.at)+'  '+l.who+(l.founder?' '+l.founder:'')+': '+l.event+'. '+l.detail))))
+document.getElementById('m').replaceChildren(...out)}
+draw();setInterval(()=>{if(!document.hidden&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName)&&![...document.querySelectorAll('textarea')].some(t=>t.value!==t.defaultValue&&t.dataset.d)&&!document.querySelector('details[open]'))draw()},30000)
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')e.target.dataset.d=1})
+</script></body></html>

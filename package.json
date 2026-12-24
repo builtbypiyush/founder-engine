@@ -1,0 +1,18 @@
+{
+  "name": "founder-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Five agents that find founders in stealth, score them on evidence and draft the first message. A human approves everything.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Piyush Verma",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "demo": "node --no-warnings src/demo.mjs",
+    "test": "node --no-warnings test/rules.test.mjs",
+    "seed": "node --no-warnings src/cli.mjs seed",
+    "desk": "node --no-warnings src/cli.mjs desk",
+    "backup": "node --no-warnings src/cli.mjs backup",
+    "connect": "node src/connect.mjs"
+  }
+}

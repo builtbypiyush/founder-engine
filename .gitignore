@@ -1,0 +1,9 @@
+node_modules/
+*.db
+*.db-shm
+*.db-wal
+*.log
+private/
+seed.private.json
+.env*
+.DS_Store

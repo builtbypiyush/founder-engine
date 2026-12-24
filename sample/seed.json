@@ -1,0 +1,242 @@
+{
+ "founders": [
+  {
+   "id": "F-0001",
+   "stage": "shortlisted",
+   "preset": "standard",
+   "items": {
+    "industry_years": 1,
+    "role_near_problem": 1,
+    "shipped_in_domain": 0.5,
+    "founder_or_early": 0.5,
+    "ran_team_or_pnl": 1,
+    "stealth_recency": 1,
+    "signs_of_life": 0.66,
+    "has_cofounder": 1,
+    "launched_product": 0.3
+   },
+   "reasons": "Strongest: ran 40 stores and now builds for the people who run them. Doubt: no product live yet.",
+   "facts": [
+    {
+     "kind": "past",
+     "fact": "Ran store operations for a 40-store chain",
+     "url": "https://example.com/ria/past"
+    },
+    {
+     "kind": "hiring",
+     "fact": "Hiring a second engineer",
+     "url": "https://example.com/ria/hiring"
+    }
+   ],
+   "data": {
+    "name": "Ria Sample",
+    "linkedin": "https://www.linkedin.com/in/example-not-real-ria-01",
+    "city": "Bengaluru",
+    "stealth_since": "Oct 2026",
+    "building": "Software that tells store managers what to fix before they open",
+    "sector": "retail",
+    "founder_type": "operator",
+    "past_roles": "Operations head, Example Retail (2019-2026)",
+    "role_notes": "Sample note, written for this demo",
+    "education": "",
+    "cofounder": ""
+   }
+  },
+  {
+   "id": "F-0002",
+   "stage": "shortlisted",
+   "preset": "standard",
+   "items": {
+    "industry_years": 1,
+    "role_near_problem": 1,
+    "shipped_in_domain": 0.5,
+    "ran_team_or_pnl": 0.7,
+    "stealth_recency": 0.9,
+    "signs_of_life": 0.66,
+    "has_cofounder": 0
+   },
+   "reasons": "Strongest: worked claims for ten years before building this. Doubt: solo, and no customer named.",
+   "facts": [
+    {
+     "kind": "past",
+     "fact": "Led a claims team for ten years",
+     "url": "https://example.com/arjun/past"
+    },
+    {
+     "kind": "live",
+     "fact": "A one-page site is live",
+     "url": "https://example.com/arjun/live"
+    }
+   ],
+   "data": {
+    "name": "Arjun Sample",
+    "linkedin": "https://www.linkedin.com/in/example-not-real-arjun-02",
+    "city": "Pune",
+    "stealth_since": "Aug 2026",
+    "building": "Claims checks for small insurers",
+    "sector": "insurance",
+    "founder_type": "operator",
+    "past_roles": "Claims lead, Example Insurance (2016-2026)",
+    "role_notes": "Sample note, written for this demo",
+    "education": "",
+    "cofounder": ""
+   }
+  },
+  {
+   "id": "F-0003",
+   "stage": "shortlisted",
+   "preset": "standard",
+   "items": {
+    "industry_years": 1,
+    "role_near_problem": 0.6,
+    "shipped_in_domain": 0.5,
+    "launched_product": 0.3,
+    "ran_team_or_pnl": 0.7,
+    "stealth_recency": 0.9,
+    "signs_of_life": 0.66,
+    "has_cofounder": 1
+   },
+   "reasons": "Strongest: shipped exam products before and has a test app up. Doubt: nobody outside has confirmed any users.",
+   "facts": [
+    {
+     "kind": "live",
+     "fact": "A test app is live",
+     "url": "https://example.com/meera/live"
+    },
+    {
+     "kind": "cofounder",
+     "fact": "Co-founder is a former nursing teacher",
+     "url": "https://example.com/meera/cofounder"
+    }
+   ],
+   "data": {
+    "name": "Meera Sample",
+    "linkedin": "https://www.linkedin.com/in/example-not-real-meera-03",
+    "city": "Chennai",
+    "stealth_since": "Sep 2026",
+    "building": "A voice tutor for nursing exams",
+    "sector": "education",
+    "founder_type": "operator",
+    "past_roles": "Product manager, Example Learning (2020-2026)",
+    "role_notes": "Sample note, written for this demo",
+    "education": "",
+    "cofounder": ""
+   }
+  },
+  {
+   "id": "F-0004",
+   "stage": "parked",
+   "preset": "standard",
+   "items": {
+    "founder_or_early": 0.5,
+    "ran_team_or_pnl": 0.7,
+    "stealth_recency": 0,
+    "signs_of_life": 0,
+    "employer": 0,
+    "industry_years": null,
+    "role_near_problem": 0,
+    "launched_product": 0.3
+   },
+   "reasons": "Strongest: has started a company before. Doubt: two years in stealth with nothing public.",
+   "facts": [
+    {
+     "kind": "past",
+     "fact": "Started a travel company that closed in 2020",
+     "url": "https://example.com/kabir/past"
+    }
+   ],
+   "data": {
+    "name": "Kabir Sample",
+    "linkedin": "https://www.linkedin.com/in/example-not-real-kabir-04",
+    "city": "Delhi",
+    "stealth_since": "Jan 2025",
+    "building": "Unknown",
+    "sector": "",
+    "founder_type": "operator",
+    "past_roles": "Founder, Example Travel (2015-2020)",
+    "role_notes": "Sample note, written for this demo",
+    "education": "",
+    "cofounder": ""
+   }
+  },
+  {
+   "id": "F-0005",
+   "stage": "judged",
+   "preset": "standard",
+   "items": {
+    "industry_years": 1,
+    "role_near_problem": 1
+   },
+   "reasons": "Strongest: ran the shifts she now wants to plan. Doubt: first look only, not researched.",
+   "facts": [],
+   "data": {
+    "name": "Tara Sample",
+    "linkedin": "https://www.linkedin.com/in/example-not-real-tara-05",
+    "city": "Mumbai",
+    "stealth_since": "Dec 2026",
+    "building": "A tool that plans warehouse shifts",
+    "sector": "logistics",
+    "founder_type": "operator",
+    "past_roles": "Warehouse manager, Example Logistics (2018-2026)",
+    "role_notes": "Sample note, written for this demo",
+    "education": "",
+    "cofounder": ""
+   }
+  }
+ ],
+ "portfolio": [
+  {
+   "company": "Acme Ledger",
+   "region": "India",
+   "sector": "retail",
+   "what_it_does": "Billing for small shops",
+   "entry_stage": "Seed",
+   "entry_year": 2020,
+   "early": "Y",
+   "proof": "A",
+   "say_override": "We led Acme Ledger's seed round in 2020.",
+   "never_say": "",
+   "source": "https://example.com/portfolio"
+  },
+  {
+   "company": "Bluefin Claims",
+   "region": "India",
+   "sector": "insurance",
+   "what_it_does": "Claims software for insurers",
+   "entry_stage": "Seed",
+   "entry_year": 2020,
+   "early": "Y",
+   "proof": "B",
+   "say_override": "",
+   "never_say": "May be named only to disclose a clash",
+   "source": "https://example.com/portfolio"
+  },
+  {
+   "company": "Quietworks",
+   "region": "India",
+   "sector": "education",
+   "what_it_does": "Not announced",
+   "entry_stage": "Seed",
+   "entry_year": 2020,
+   "early": "Y",
+   "proof": "C",
+   "say_override": "",
+   "never_say": "Not public. Never name it",
+   "source": "https://example.com/portfolio"
+  }
+ ],
+ "lists": {
+  "blocklist": [
+   "Example Employer"
+  ],
+  "do_not_contact": [],
+  "team_contacts": [
+   "Priya Sample"
+  ]
+ },
+ "settings": {
+  "sender_line": "I'm Sam, I run operations at Example Co.",
+  "demo_inbox": "you@example.com",
+  "fund_name": "Example Capital"
+ }
+}
